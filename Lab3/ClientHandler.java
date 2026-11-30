@@ -86,10 +86,6 @@ public class ClientHandler extends Thread {
                 send(Protocol.join(Protocol.BALANCE_RES, String.valueOf(store.balance(card))));
                 return true;
 
-            case Protocol.FAULT:   // test hook
-                send(faults.arm(p[1]) ? Protocol.join(Protocol.FAULT_SET, p[1]) : Protocol.ERROR + ":BAD_FAULT");
-                return true;
-
             case Protocol.WITHDRAW:
                 return handleWithdraw(p);
 

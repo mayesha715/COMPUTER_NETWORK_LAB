@@ -15,7 +15,6 @@ public final class Protocol {
     public static final String WITHDRAW = "WITHDRAW";         // WITHDRAW:<txnId>:<amount>
     public static final String ACK = "ACK";                   // ACK:<txnId>
     public static final String EXIT = "Exit";                 // Exit
-    public static final String FAULT = "FAULT";               // FAULT:<type>  (test hook only)
 
     // Bank -> ATM
     public static final String AUTH_OK = "AUTH_OK";
@@ -25,9 +24,8 @@ public final class Protocol {
     public static final String INSUFFICIENT_FUNDS = "INSUFFICIENT_FUNDS"; // INSUFFICIENT_FUNDS:<txnId>:<balance>
     public static final String BYE = "BYE";
     public static final String ERROR = "ERROR";
-    public static final String FAULT_SET = "FAULT_SET";
 
-    // Fault types (used to DEMONSTRATE failures)
+    // Fault types (optional developer test switches, never shown to users)
     public static final String DROP_RESPONSE = "DROP_RESPONSE";
     public static final String CRASH_BEFORE = "CRASH_BEFORE"; // crash before the withdrawal is executed
     public static final String CRASH_AFTER = "CRASH_AFTER";   // crash after executing, before replying
