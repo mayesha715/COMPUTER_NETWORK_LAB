@@ -1,0 +1,5 @@
+# Compiled Java classes
+*.class
+
+# Runtime data (recreated by BankServer on startup)
+bank_data.txt
