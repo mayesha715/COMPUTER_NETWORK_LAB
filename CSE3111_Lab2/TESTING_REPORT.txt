@@ -1,0 +1,96 @@
+CSE 3111 LAB - TESTING REPORT (modular menu-based two-way client/server)
+================================================================
+Test environment (honest summary)
+  - Linux (Ubuntu 24), OpenJDK 21. Compiled with the JDK compiler module
+    (same compiler as javac) using -Xlint:all: 0 errors, 0 warnings.
+  - Server and client ran as separate processes over real TCP on localhost.
+    Client keyboard input was fed from a pipe so tests could be automated.
+  - NOT tested: Windows PowerShell itself, VS Code, or typing by hand in two
+    visible terminals. The commands in README.txt are the same javac/java
+    commands that were tested. Please run them once yourself before the lab.
+
+Project checks
+  [PASS] all 7 module files compile together (javac *.java); public class names match file names
+  [PASS] fresh unzip of the final ZIP compiles and runs
+  [PASS] after every operation the menu returns; client and server stay up until option 3 (Exit)
+  [PASS] Exit: client sends "quit", both programs stop by themselves (no hang)
+  [PASS] client started before server -> friendly error message
+  [PASS] client closed without Exit -> server prints a clear message and stops
+  [PASS] programs can be run again after finishing (restart)
+
+Automated test results (final code)
+OPTION 1 - lowercase
+  [PASS] 1 -> HELLO WORLD
+         server: Converted text: hello world
+         client: Server response: hello world
+  [PASS] 1 -> Hello World
+         server: Converted text: hello world
+         client: Server response: hello world
+  [PASS] 1 -> hello world
+         server: Converted text: hello world
+         client: Server response: hello world
+  [PASS] 1 -> Hello123!
+         server: Converted text: hello123!
+         client: Server response: hello123!
+  [PASS] 1 -> The Quick BROWN Fox Jumps Over The Lazy Dog. Is It 2026 Already?
+         server: Converted text: the quick brown fox jumps over the lazy dog. is it 2026 already?
+         client: Server response: the quick brown fox jumps over the lazy dog. is it 2026 already?
+OPTION 2 -> 1 (prime)
+  [PASS] 2 -> 1 -> 2
+         server: Result: 2 is a prime number.
+         client: Server response: 2 is a prime number.
+  [PASS] 2 -> 1 -> 7
+         server: Result: 7 is a prime number.
+         client: Server response: 7 is a prime number.
+  [PASS] 2 -> 1 -> 9
+         server: Result: 9 is not a prime number.
+         client: Server response: 9 is not a prime number.
+  [PASS] 2 -> 1 -> 1
+         server: Result: 1 is not a prime number.
+         client: Server response: 1 is not a prime number.
+  [PASS] 2 -> 1 -> 0
+         server: Result: 0 is not a prime number.
+         client: Server response: 0 is not a prime number.
+  [PASS] 2 -> 1 -> -5
+         server: Result: -5 is not a prime number.
+         client: Server response: -5 is not a prime number.
+  [PASS] 2 -> 1 -> 97
+         server: Result: 97 is a prime number.
+         client: Server response: 97 is a prime number.
+  [PASS] 2 -> 1 -> 2147483647
+         server: Result: 2147483647 is a prime number.
+         client: Server response: 2147483647 is a prime number.
+OPTION 2 -> 2 (palindrome)
+  [PASS] 2 -> 2 -> 121
+         server: Result: 121 is a palindrome.
+         client: Server response: 121 is a palindrome.
+  [PASS] 2 -> 2 -> 1331
+         server: Result: 1331 is a palindrome.
+         client: Server response: 1331 is a palindrome.
+  [PASS] 2 -> 2 -> 123
+         server: Result: 123 is not a palindrome.
+         client: Server response: 123 is not a palindrome.
+  [PASS] 2 -> 2 -> 0
+         server: Result: 0 is a palindrome.
+         client: Server response: 0 is a palindrome.
+  [PASS] 2 -> 2 -> 10
+         server: Result: 10 is not a palindrome.
+         client: Server response: 10 is not a palindrome.
+  [PASS] 2 -> 2 -> -121
+         server: Result: -121 is not a palindrome.
+         client: Server response: -121 is not a palindrome.
+  [PASS] 2 -> 2 -> 7
+         server: Result: 7 is a palindrome.
+         client: Server response: 7 is a palindrome.
+INVALID INPUT
+  [PASS] main menu: 5, abc, empty rejected; then 1 + HELLO -> hello
+  [PASS] sub-menu: 9, x rejected; integers abc, 3.5, empty rejected; then 2 + 121 -> palindrome
+  [PASS] no input at all: client exits, server exits with clear message
+  [PASS] client before server -> friendly error
+  [PASS] restart: ran again without problems
+MULTIPLE OPERATIONS IN ONE SESSION (no shutdown until Exit)
+  [PASS] 5 operations in ONE session (lowercase, prime, palindrome, lowercase, prime): menu returned after each; both sides stayed up until option 3 (Exit)
+  [PASS] sub-menu option 3 (Back) returns to main menu without sending anything; session continues
+  [PASS] keyboard input ends mid-session (no Exit): server answered first request, then exits with a clear message
+  [PASS] choosing Exit immediately: both programs stop cleanly
+TOTAL: 29 passed, 0 failed
